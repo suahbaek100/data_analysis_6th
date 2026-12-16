@@ -1,0 +1,31 @@
+# 실습 1. while로 목표값 도달까지 반복하기
+
+answer = 7
+input_answer = 10
+while input_answer != answer:
+    input_answer = int(input("맞혀보세요: "))
+print("정답입니다. ")
+#break로도 해보기 
+
+# 실습 2. 플래그로 조건 만족 값 검색하기
+# 내가한거
+
+# n = int(input("횟수: "))
+# for i in range(n):
+#     v = int(input("측정값: "))
+#     if v > 80:
+#         print(v, "발견"); break 
+#     else:
+#         "없음"
+
+# 리더님
+is_found = False
+for i in range(5):
+    input_v = int(input("측정값 입력"))
+    if input_v > 80:
+        is_found = True
+        break
+if is_found:
+    print("발견")
+else:
+    print("없음")
