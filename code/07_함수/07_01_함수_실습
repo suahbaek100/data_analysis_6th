@@ -1,1 +1,39 @@
-print("ee")
+# 실습 1. 첫 함수 만들고 호출하기
+def greet():
+    print("점검을 시작합니다")
+
+
+greet()
+greet()
+
+
+# 실습 2. 반복 코드를 함수로 정리하기
+def double_greet():
+    greet()
+    greet()
+
+
+double_greet()
+
+
+# 실습 3. 함수 실행 흐름 추적하기
+def hello():
+    print("hi")
+
+
+hello()
+
+
+# 실습 4. 함수로 설비 점검 자동화하기
+def line():
+    print("========")
+
+
+def alert():
+    print("점검안내")
+
+
+line()
+alert()
+line()
+alert()

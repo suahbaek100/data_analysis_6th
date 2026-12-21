@@ -48,55 +48,42 @@ faults = {"PRESS-10", "PRESS-11", "PRESS-12"}
 # ── 06_02 풀이 ────────────────────────────────────────────
 # 주어진 변수를 사용하세요. 각 목록 안에서 설비 ID의 순서는 자유입니다.
 
-# 딕셔너리에 리스트 키 밸류로 분리. readings는 리스트고 안에있는건 튜플;;
-read_dict = {}
 
-for key, value in readings:
-    read_dict[key] = abs(value)  # 키밸류 짝만들기
-# {'PRESS-01': 0.1764, 'PRESS-02': 0.1, 'PRESS-03': 0.0103, 'PRESS-04': 0.0126, 'PRESS-05': 0.2451, 'PRESS-06': 0.2131, 'PRESS-07': 0.022, 'PRESS-08': 0.0366, 'PRESS-09': 0.0883, 'PRESS-10': 0.5406, 'PRESS-11': 0.1504, 'PRESS-12': 0.0071}
-
-
-current_check = []
-
-for key, value in read_dict.items():
-    if value > current_limit:
-        current_check.append(key)
-# 0.20기준 점검 리스트 ['PRESS-05', 'PRESS-06', 'PRESS-10']
+def get_check_targets(
+    read_dict, limit
+):  # 진동값 딕셔너리 , 리밋 받아서 셋으로 돌려주기
+    targets = set()  # set값으로 받기
+    for press_id, vibration in read_dict.items():
+        if vibration > limit:
+            targets.add(press_id)
+    return targets
 
 
-new_check = []
+# 점검 기준
+def print_report(limit, targets, faults):
+    found = targets & faults
+    missed = faults - targets
 
-for key, value in read_dict.items():
-    if value > new_limit:
-        new_check.append(key)
-# 0.15 기준 점검 리스트 ['PRESS-01', 'PRESS-05', 'PRESS-06', 'PRESS-10', 'PRESS-11']
-
-# 점검에서 나온 리스트랑 fault랑 비교해서 교집합-> 실제 이상이 발견된 것
-
-current_found = set(current_check) & faults  # 발견 1대 {'PRESS-10'}
-
-new_found = set(new_check) & faults  # 발견 2대 {'PRESS-11', 'PRESS-10'}
-
-# 놓친 설비 = 차집합
-current_misfound = faults - set(current_check)  # 놓친 설비 {'PRESS-11', 'PRESS-12'}
-new_misfound = faults - set(new_check)  # 놓친 설비 {'PRESS-12'}
+    print(
+        f"{limit:.2f} 기준  점검 {len(targets)}대 / 발견 {len(found)}대 / 놓친 설비 {list(missed)}"
+    )
 
 
-notice_dict = {current_limit: current_check, new_limit: new_check}
-# {0.2: ['PRESS-05', 'PRESS-06', 'PRESS-10'], 0.15: ['PRESS-01', 'PRESS-05', 'PRESS-06', 'PRESS-10', 'PRESS-11']}
+# 절댓값 딕셔너리 만들기
+read_dict = {key: abs(value) for key, value in readings}
 
-# 추가점검
-add = set(new_check) - set(current_check)  # {'PRESS-01', 'PRESS-11'}
-plus_check = add & faults  # 교집합
-minus_check = add - faults  # 차집합
+# 기준별 점검
+notice_dict = {
+    current_limit: get_check_targets(read_dict, current_limit),
+    new_limit: get_check_targets(read_dict, new_limit),
+}
 
+# 3. 첫째, 둘째 줄 출력 (함수 재사용!)
+for limit, targets in notice_dict.items():
+    print_report(limit, targets, faults)
 
-# 0.20 기준  점검 3대 / 발견 1대 / 놓친 설비 ['PRESS-11', 'PRESS-12']
-# 0.15 기준  점검 5대 / 발견 2대 / 놓친 설비 ['PRESS-12']
-# 추가 점검  이상 ['PRESS-11'] / 정상 ['PRESS-01']
-
-print(f"""
-{current_limit}기준  점검 {len(current_check)}대 / 발견 {len(current_found)}대 / 놓친 설비 {current_misfound}
-{new_limit}기준  {len(new_check)}대 / 발견 {len(new_found)}대 / 놓친 설비 {new_misfound}
-추가 점검 이상 {plus_check} / 정상 {minus_check}
-""")
+# 4. 셋째 줄: 추가 점검 계산 및 출력
+added = notice_dict[new_limit] - notice_dict[current_limit]
+added_faults = added & faults
+added_normal = added - faults
+print(f"추가 점검  이상 {list(added_faults)} / 정상 {list(added_normal)}")

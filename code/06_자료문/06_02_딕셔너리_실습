@@ -91,14 +91,14 @@ for i in rows:
 
 print(dict(zip(row_keys, row_values)))
 
-# 실습 8. 센서 데이터 통합 정리
-print("===실습8===")
-sensors = {"온도": 95, "압력": 96}
-limits = {"온도": 90, "압력": 90}
+#! 실습 8. 센서 데이터 통합 정리
+# print("===실습8===")
+# sensors = {"온도": 95, "압력": 96}
+# limits = {"온도": 90, "압력": 90}
 
-print(f"평균: {sum(sensors.values()) / len(sensors)}")
+# print(f"평균: {sum(sensors.values()) / len(sensors)}")
 
-dangers = set()
-for key, value in 
+# dangers = set()
+# for key, value in
 
-print(f"위험 센서: {sorted(dangers)}")
+# print(f"위험 센서: {sorted(dangers)}")

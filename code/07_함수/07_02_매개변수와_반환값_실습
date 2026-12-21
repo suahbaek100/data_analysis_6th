@@ -1,0 +1,78 @@
+# 실습 1. 매개변수 1개 함수 만들기
+def op_test(name):
+    print(name + " 점검 시작")
+
+
+op_test("압축기A")
+op_test("펌프1")
+
+# 실습 2. 다중 매개변수로 센서값 계산하기
+
+
+def op_status(name, temp):
+    print(name, temp, "도")
+
+
+op_status("모터", 78)
+op_status("펌프", 92)
+
+# 실습 3. 키워드 인자로 함수 호출하기
+op_status(name="모터", temp=78)
+op_status(name="펌프", temp=92)
+
+
+# 실습 4. 반환값으로 간단 계산기 만들기
+# def avg(a, b):
+#     return (a + b) / 2
+
+
+# average = avg(75.3, 88.0)
+# print("평균 온도 ", average)
+
+
+def calc_avg(num_list):
+    list_len = len(num_list)
+    if list_len != 0:
+        return sum(num_list) / list_len
+    else:
+        print("비어있는 리스트")
+
+
+list_avg = calc_avg([3, 4, 6, 3, 6, 4, 3])
+print(list_avg)
+print(list_avg + 5)
+
+# 실습 5. 센서 통계 함수 만들기
+print("=====5=====")
+
+
+def min_max(values):
+    val_len = len(values)
+    val_avg = sum(values) / val_len
+    return (min(values), max(values), val_avg)
+
+
+result = min_max([75.3, 88.0, 49.1, 45.0])
+print(result)
+
+
+# 리더님 방법
+def sensor_stats(sensor_value_list):
+    if not sensor_value_list:  # 에러 방어막
+        print("빈 리스트")
+        return
+
+    min_val = sensor_value_list[0]
+    max_val = sensor_value_list[0]
+    for i in sensor_value_list:
+        if i < min_val:
+            min_val = i
+
+        if i > max_val:
+            max_val = i
+
+    return min_val, max_val, calc_avg(sensor_value_list)
+
+
+min_v, max_v, avg_v = sensor_stats([2323, 1, 23, 435, 532])
+print(min_v, max_v, avg_v)
