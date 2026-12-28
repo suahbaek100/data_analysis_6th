@@ -275,6 +275,41 @@ print(torque.mean())
 file_path = "data/10_mct_tool.csv"
 
 # 이 아래에 풀이를 작성하세요.
+print("==실습9")
 
-data = np.loadtxt(file_path, delimiter=",", skiprows=1, usecols=4, encoding="UTF-8")
+file_path = "data/10_mct_tool.csv"
+
+# 1. 회전수와 토크 두 열을 함께 불러오기
+data = np.loadtxt(
+    file_path,
+    delimiter=",",  # CSV는 값이 쉼표로 나뉘어 있어서, 쉼표를 기준으로 열을 구분한다
+    skiprows=1,  # 첫 줄은 열 이름(글자)이라 숫자로 바꿀 수 없으므로 건너뛴다
+    usecols=(
+        3,
+        4,
+    ),  # 열을 2개 가져오려고 번호를 괄호로 묶는다 (0부터 셈, 3: 회전수, 4: 토크)
+    encoding="UTF-8",  # 한글이 깨지거나 읽기 에러가 나지 않도록 인코딩을 지정한다
+)
+
+# 2. 형태와 자료형 출력하기
+# shape의 (40, 2)는 40행 2열, 즉 40개 시점마다 값이 2개씩 있다는 뜻이다
+# loadtxt는 자료형을 따로 정하지 않으면 실수(float64)로 불러온다
 print(data.shape, data.dtype)
+
+# 3. 회전수 열만 꺼내기
+# [행, 열] 순서로 쓰며, 콜론(:)은 "모든 행"이라는 뜻이다
+# 원본 CSV에서는 3번 열이지만, 두 열만 불러온 data 안에서는 첫 번째라 0번이다
+rpm = data[:, 0]
+
+# 4. 회전수가 2000 미만인 값만 골라내기
+# rpm < 2000은 값마다 True/False를 만들고, 이를 [] 안에 넣으면 True인 값만 남는다
+# "미만"은 2000을 포함하지 않으므로 <=가 아니라 <를 쓴다
+low_rpm = rpm[rpm < 2000]
+
+# 5. 개수와 평균 출력하기
+# size는 고른 값의 개수, mean()은 평균이다
+# :.1f는 소수 첫째 자리까지 표시하라는 뜻이라 933도 933.0으로 나온다
+print(low_rpm.size, f"{low_rpm.mean():.1f}")
+
+# 전체 평균은 골라낸 low_rpm이 아니라 모든 값이 있는 rpm으로 구한다
+print(f"{rpm.mean():.1f}")
