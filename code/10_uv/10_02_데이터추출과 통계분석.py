@@ -277,7 +277,6 @@ file_path = "data/10_mct_tool.csv"
 # 이 아래에 풀이를 작성하세요.
 print("==실습9")
 
-file_path = "data/10_mct_tool.csv"
 
 # 1. 회전수와 토크 두 열을 함께 불러오기
 data = np.loadtxt(
